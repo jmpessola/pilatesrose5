@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="logopilates.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Pilates rosé Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDF5F7;--warm:#F9EDF0;
+  --rose:#E8A0B4;--rose-lt:#f6cbd5;--rose-dk:#C4768A;
+  --brown:#3e2a25;--brown-m:#6B4E48;--mid:#7A5A55;--light:#B09898;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',sans-serif;
+  --green:#5A9E65;--red:#C4585A;--yellow:#C49A35;
+  --sidebar:240px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#F0EAEB;color:var(--brown);min-height:100vh}
+
+/* ── LOGIN ── */
+#ls{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--brown),var(--brown-m))}
+.lbox{background:var(--cream);border-radius:24px;padding:52px 44px;width:100%;max-width:380px;text-align:center;box-shadow:0 32px 80px rgba(0,0,0,.3)}
+.lbox img{height:64px;margin-bottom:18px}
+.lbox h2{font-family:var(--serif);font-size:30px;font-weight:300;color:var(--brown);margin-bottom:4px}
+.lbox p{font-size:12px;color:var(--light);margin-bottom:30px;letter-spacing:1px;text-transform:uppercase}
+.li{width:100%;padding:14px 18px;border:1.5px solid #EDE0E3;border-radius:12px;background:#fff;font-family:var(--sans);font-size:14px;color:var(--brown);outline:none;margin-bottom:14px;transition:border-color .3s}
+.li:focus{border-color:var(--rose-dk)}
+.lbtn{width:100%;padding:15px;background:var(--brown);color:var(--rose-lt);border:none;border-radius:40px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.lbtn:hover{background:var(--rose-dk)}
+.lerr{font-size:12px;color:var(--red);margin-top:10px;display:none}
+
+/* ── LAYOUT ── */
+#dash{display:none;min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);background:var(--brown);z-index:100;display:flex;flex-direction:column}
+.sb-brand{padding:28px 24px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-brand img{height:40px;opacity:.85}
+.sb-brand p{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(246,203,213,.3);margin-top:6px}
+.sb-nav{flex:1;padding:16px 0}
+.sb-section{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(246,203,213,.2);padding:16px 24px 6px}
+.sb-btn{display:flex;align-items:center;gap:12px;padding:12px 24px;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:rgba(246,203,213,.5);cursor:pointer;transition:all .2s;border:none;background:none;width:100%;text-align:left;border-left:3px solid transparent}
+.sb-btn:hover{color:var(--rose-lt);background:rgba(246,203,213,.06)}
+.sb-btn.active{color:var(--rose-lt);background:rgba(246,203,213,.08);border-left-color:var(--rose-dk)}
+.sb-ico{font-size:15px;width:20px;text-align:center;flex-shrink:0}
+.sb-bottom{padding:16px 24px;border-top:1px solid rgba(255,255,255,.06)}
+.sb-out{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(246,203,213,.3);cursor:pointer;background:none;border:none;width:100%;font-family:var(--sans);transition:color .2s}
+.sb-out:hover{color:rgba(246,203,213,.6)}
+
+.main{margin-left:var(--sidebar);padding:36px;min-height:100vh}
+
+/* ── PAGE HEADER ── */
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:32px;gap:16px;flex-wrap:wrap}
+.ph-left h1{font-family:var(--serif);font-size:34px;font-weight:300;color:var(--brown);line-height:1}
+.ph-left p{font-size:13px;color:var(--light);margin-top:4px}
+.ph-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:#fff;border:1.5px solid #EDE0E3;border-radius:30px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid);cursor:pointer;transition:all .2s}
+.ph-btn:hover{border-color:var(--rose-dk);color:var(--rose-dk)}
+.ph-btn.primary{background:var(--rose-dk);border-color:var(--rose-dk);color:#fff}
+.ph-btn.primary:hover{background:var(--brown);border-color:var(--brown)}
+
+/* ── STATS ROW ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.stat{background:#fff;border-radius:16px;padding:22px 20px;box-shadow:0 1px 4px rgba(62,42,37,.06)}
+.stat-n{font-family:var(--serif);font-size:38px;font-weight:300;line-height:1;color:var(--brown)}
+.stat-l{font-size:10px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--light);margin-top:5px}
+.stat-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+
+/* ── CARDS ── */
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 4px rgba(62,42,37,.06);margin-bottom:20px}
+.card-header{padding:20px 24px;border-bottom:1px solid #F5EEF0;display:flex;align-items:center;justify-content:space-between}
+.card-header h3{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--brown)}
+.card-header p{font-size:12px;color:var(--light);margin-top:2px}
+.card-body{padding:24px}
+
+/* ── HOY — HORARIOS ── */
+.slots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.slot-card{border-radius:12px;padding:16px 18px;border:1px solid #EDE0E3;position:relative;overflow:hidden}
+.slot-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rose-lt)}
+.slot-card.lleno::before{background:var(--red)}
+.slot-card.casi::before{background:var(--yellow)}
+.slot-card.cerrado{opacity:.4}
+.slot-hora{font-family:var(--serif);font-size:24px;font-weight:300;color:var(--brown);line-height:1}
+.slot-turno{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--light);margin-top:2px;margin-bottom:10px}
+.slot-bar{height:4px;background:#EDE0E3;border-radius:2px;margin-bottom:6px}
+.slot-fill{height:100%;border-radius:2px;background:var(--rose);transition:width .4s}
+.slot-card.lleno .slot-fill{background:var(--red)}
+.slot-card.casi .slot-fill{background:var(--yellow)}
+.slot-count{font-size:12px;font-weight:600;color:var(--brown-m)}
+.slot-names{font-size:11px;color:var(--light);margin-top:6px;line-height:1.5}
+
+/* ── HOY — LISTA ALUMNAS ── */
+.hoy-alumna{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #F5EEF0}
+.hoy-alumna:last-child{border-bottom:none}
+.ha-hora{font-family:var(--serif);font-size:18px;font-weight:300;color:var(--rose-dk);min-width:52px}
+.ha-info{flex:1}
+.ha-nombre{font-size:14px;font-weight:600;color:var(--brown)}
+.ha-tel{font-size:12px;color:var(--light)}
+.ha-wa{display:inline-flex;align-items:center;gap:6px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.25);color:#1a8f45;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:20px;cursor:pointer;text-decoration:none;transition:all .2s}
+.ha-wa:hover{background:rgba(37,211,102,.2)}
+
+/* ── ALUMNAS ── */
+.alumna-row{display:flex;align-items:center;gap:16px;padding:18px 24px;border-bottom:1px solid #F5EEF0;transition:background .2s}
+.alumna-row:last-child{border-bottom:none}
+.alumna-row:hover{background:var(--warm)}
+.ar-ava{width:44px;height:44px;border-radius:50%;background:var(--rose-lt);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ar-info{flex:1;min-width:0}
+.ar-name{font-size:15px;font-weight:600;color:var(--brown);margin-bottom:2px}
+.ar-meta{font-size:12px;color:var(--light)}
+.ar-clases{text-align:center;min-width:70px}
+.ar-num{font-family:var(--serif);font-size:26px;font-weight:300;color:var(--brown);line-height:1}
+.ar-lbl{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--light)}
+.ar-actions{display:flex;gap:6px;flex-shrink:0}
+/* Estado badges */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.badge-activa{background:rgba(90,158,101,.12);color:var(--green)}
+.badge-pendiente{background:rgba(196,154,53,.12);color:var(--yellow)}
+.badge-inactiva{background:rgba(196,88,90,.12);color:var(--red)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;border:1px solid #EDE0E3;background:none;color:var(--mid)}
+.btn:hover{background:var(--warm);border-color:#d0c0c3}
+.btn.green{background:rgba(90,158,101,.1);border-color:rgba(90,158,101,.3);color:var(--green)}
+.btn.green:hover{background:rgba(90,158,101,.2)}
+.btn.red{color:var(--red);border-color:rgba(196,88,90,.2)}
+.btn.red:hover{background:rgba(196,88,90,.08)}
+.btn.wa{background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.25);color:#1a8f45}
+.btn.wa:hover{background:rgba(37,211,102,.18)}
+/* Separadores de sección */
+.section-sep{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--light);padding:16px 24px 8px;display:flex;align-items:center;gap:12px}
+.section-sep::after{content:'';flex:1;height:1px;background:#EDE0E3}
+
+/* ── FORM NUEVA ALUMNA ── */
+.form-nueva{background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 4px rgba(62,42,37,.06);margin-bottom:20px;border-left:4px solid var(--rose-dk)}
+.form-nueva h3{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--brown);margin-bottom:18px}
+.form-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:12px;align-items:end}
+.form-f{display:flex;flex-direction:column;gap:6px}
+.form-f label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid)}
+.form-f input{padding:11px 14px;border:1.5px solid #EDE0E3;border-radius:10px;font-family:var(--sans);font-size:13px;color:var(--brown);background:#fff;outline:none;transition:border-color .3s}
+.form-f input:focus{border-color:var(--rose-dk)}
+.form-submit{padding:11px 22px;background:var(--rose-dk);color:#fff;border:none;border-radius:10px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;white-space:nowrap}
+.form-submit:hover{background:var(--brown)}
+
+/* ── RESERVAS ── */
+.res-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.rf{padding:8px 18px;border-radius:30px;border:1.5px solid #EDE0E3;background:#fff;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid);cursor:pointer;transition:all .2s}
+.rf:hover,.rf.active{background:var(--brown);border-color:var(--brown);color:var(--rose-lt)}
+.search-wrap{margin-left:auto;position:relative}
+.search-wrap input{padding:9px 16px 9px 36px;border:1.5px solid #EDE0E3;border-radius:30px;font-family:var(--sans);font-size:13px;color:var(--brown);background:#fff;outline:none;width:210px;transition:border-color .3s}
+.search-wrap input:focus{border-color:var(--rose-dk)}
+.search-wrap::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none}
+/* Table */
+.tw{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 4px rgba(62,42,37,.06)}
+table{width:100%;border-collapse:collapse}
+thead{background:var(--warm)}
+thead th{padding:13px 18px;text-align:left;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--mid)}
+tbody tr{border-bottom:1px solid #F5EEF0;transition:background .2s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--warm)}
+td{padding:13px 18px;font-size:13px;color:var(--brown-m);vertical-align:middle}
+td.bold{font-weight:600;color:var(--brown)}
+td.serif{font-family:var(--serif);font-size:15px;color:var(--brown)}
+.badge-conf{background:rgba(90,158,101,.12);color:var(--green)}
+.badge-pend{background:rgba(196,154,53,.12);color:var(--yellow)}
+.badge-canc{background:rgba(196,88,90,.12);color:var(--red)}
+
+/* ── BORRAR HISTORIAL ── */
+.danger-card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 1px 4px rgba(62,42,37,.06);border-left:4px solid var(--red);margin-bottom:20px}
+.danger-card h3{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--brown);margin-bottom:4px}
+.danger-card p{font-size:12px;color:var(--light);margin-bottom:18px;line-height:1.6}
+.danger-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.d-field{display:flex;flex-direction:column;gap:6px}
+.d-field label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid)}
+.d-field input{padding:10px 14px;border:1.5px solid #EDE0E3;border-radius:10px;font-family:var(--sans);font-size:13px;color:var(--brown);background:var(--warm);outline:none}
+.d-btn{padding:10px 20px;background:var(--red);color:#fff;border:none;border-radius:10px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.d-btn:hover{background:#a83a3c}
+.d-ok{font-size:12px;color:var(--green);margin-top:10px;display:none}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:52px 20px;color:var(--light)}
+.empty .ei{font-size:44px;margin-bottom:12px}
+.empty p{font-size:13px;line-height:1.6}
+
+/* ── CUMPLEAÑOS ── */
+.bday-section{margin-bottom:20px}
+.bday-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.bday-card{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 1px 4px rgba(62,42,37,.06);border-left:4px solid var(--rose-dk);display:flex;align-items:center;gap:14px}
+.bday-ico{font-size:28px;flex-shrink:0}
+.bday-name{font-size:14px;font-weight:600;color:var(--brown)}
+.bday-date{font-size:12px;color:var(--light);margin-top:2px}
+.bday-days{font-size:11px;font-weight:600;color:var(--rose-dk);margin-top:4px;letter-spacing:.5px}
+.bday-card.hoy{border-left-color:var(--yellow);background:rgba(212,162,53,.04)}
+.bday-card.hoy .bday-days{color:var(--yellow)}
+
+/* ── FICHA MÉDICA ── */
+.ficha-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;background:rgba(90,158,101,.1);color:var(--green);cursor:pointer;border:none;font-family:var(--sans)}
+.ficha-badge.sin{background:rgba(196,154,53,.1);color:var(--yellow);cursor:default}
+.ficha-modal{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:20px;background:rgba(62,42,37,.6);backdrop-filter:blur(4px)}
+.ficha-modal.open{display:flex}
+.ficha-panel{background:var(--cream);border-radius:20px;padding:36px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.25)}
+.ficha-panel h2{font-family:var(--serif);font-size:26px;font-weight:300;color:var(--brown);margin-bottom:4px}
+.ficha-panel .fp-sub{font-size:13px;color:var(--light);margin-bottom:24px}
+.ficha-q{margin-bottom:18px}
+.ficha-q label{display:block;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid);margin-bottom:6px}
+.ficha-q .fq-val{font-size:14px;color:var(--brown);background:#fff;border-radius:10px;padding:12px 14px;border:1px solid #EDE0E3;line-height:1.5}
+.ficha-close{float:right;background:none;border:none;font-size:22px;color:var(--light);cursor:pointer;line-height:1;margin-top:-4px}
+.ficha-close:hover{color:var(--brown)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sidebar{width:64px}
+  .sb-brand p,.sb-btn span:not(.sb-ico),.sb-section,.sb-brand img{display:none}
+  .sb-btn{justify-content:center;padding:14px}
+  .main{margin-left:64px;padding:20px}
+  .stats{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .slots-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="ls">
+  <div class="lbox">
+    <img src="logopilates.png" alt="Pilates rosé Club" onerror="this.style.display='none'">
+    <h2>Pilates rosé Club</h2>
+    <p>Panel de administración</p>
+    <input type="password" class="li" id="pwd" placeholder="Contraseña" onkeypress="if(event.key==='Enter')doLogin()">
+    <button class="lbtn" onclick="doLogin()">Ingresar →</button>
+    <div class="lerr" id="lerr">Contraseña incorrecta</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dash">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-brand">
+      <img src="logopilates.png" alt="PRC">
+      <p>Administración</p>
+    </div>
+    <div class="sb-nav">
+      <div class="sb-section">Principal</div>
+      <button class="sb-btn active" onclick="goPage('hoy')"><span class="sb-ico">📅</span><span>Hoy</span></button>
+      <button class="sb-btn" onclick="goPage('alumnas')"><span class="sb-ico">👩‍💼</span><span>Alumnas</span></button>
+      <div class="sb-section">Historial</div>
+      <button class="sb-btn" onclick="goPage('reservas')"><span class="sb-ico">📋</span><span>Reservas</span></button>
+    </div>
+    <div class="sb-bottom">
+      <button class="sb-out" onclick="logout()">🚪 <span>Salir</span></button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- ════ HOY ════ -->
+    <div id="page-hoy">
+      <div class="ph">
+        <div class="ph-left">
+          <h1>Buenos días 🌸</h1>
+          <p id="fecha-hoy"></p>
+        </div>
+        <button class="ph-btn" onclick="buildAll()">↻ Actualizar</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-n" id="s-hoy">0</div>
+          <div class="stat-l">Clases hoy</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n" id="s-alumnas-activas">0</div>
+          <div class="stat-l">Alumnas activas</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n" id="s-pendientes">0</div>
+          <div class="stat-l">Pendientes aprobación</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n" id="s-mes">0</div>
+          <div class="stat-l">Reservas este mes</div>
+        </div>
+      </div>
+
+      <!-- Horarios del día -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Horarios de hoy</h3>
+            <p>Cupos y alumnas por turno</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="slots-grid" id="slots-hoy"></div>
+        </div>
+      </div>
+
+      <!-- Próximos cumpleaños -->
+      <div class="bday-section" id="bday-section"></div>
+
+      <!-- Quién viene hoy -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Alumnas de hoy</h3>
+            <p>Todas las reservas confirmadas para hoy</p>
+          </div>
+        </div>
+        <div class="card-body" id="alumnas-hoy" style="padding:0 24px"></div>
+      </div>
+    </div>
+
+    <!-- ════ ALUMNAS ════ -->
+    <div id="page-alumnas" style="display:none">
+      <div class="ph">
+        <div class="ph-left">
+          <h1>Alumnas</h1>
+          <p>Gestión de planes mensuales</p>
+        </div>
+      </div>
+
+      <!-- Panel de datos -->
+      <div id="panel-datos" style="background:#fff;border-radius:12px;padding:20px 24px;margin-bottom:16px;border:1px solid #EDE0E3">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <span style="font-size:12px;font-weight:600;color:var(--mid);letter-spacing:1px;text-transform:uppercase">🛠️ Gestión de datos</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button onclick="verDatosRaw()" class="ph-btn">Ver datos guardados</button>
+
+          </div>
+        </div>
+        <div id="datos-raw" style="display:none;font-family:monospace;font-size:12px;color:var(--brown);background:var(--warm);border-radius:8px;padding:14px;max-height:200px;overflow-y:auto;line-height:1.8"></div>
+      </div>
+
+      <!-- Formulario nueva alumna -->
+      <div class="form-nueva">
+        <h3>➕ Agregar alumna nueva</h3>
+        <div class="form-row">
+          <div class="form-f">
+            <label>Nombre completo *</label>
+            <input type="text" id="na-nombre" placeholder="Nombre Apellido">
+          </div>
+          <div class="form-f">
+            <label>WhatsApp *</label>
+            <input type="tel" id="na-tel" placeholder="+54 9 11 0000-0000">
+          </div>
+          <div class="form-f">
+            <label>Email (opcional)</label>
+            <input type="email" id="na-email" placeholder="mail@ejemplo.com">
+          </div>
+          <div class="form-f">
+            <label>Fecha de nacimiento</label>
+            <input type="date" id="na-fnac">
+          </div>
+          <button class="form-submit" onclick="agregarAlumna()">Agregar →</button>
+        </div>
+      </div>
+
+      <!-- Lista alumnas -->
+      <div class="card" id="card-alumnas">
+        <div id="lista-alumnas"></div>
+      </div>
+    </div>
+
+    <!-- ════ RESERVAS ════ -->
+    <div id="page-reservas" style="display:none">
+      <div class="ph">
+        <div class="ph-left">
+          <h1>Historial de reservas</h1>
+          <p>Todas las clases agendadas</p>
+        </div>
+      </div>
+
+      <!-- Borrar historial -->
+      <div class="danger-card">
+        <h3>🗑️ Borrar historial</h3>
+        <p>Eliminá reservas de un rango de fechas. No se puede deshacer.</p>
+        <div class="danger-row">
+          <div class="d-field"><label>Desde</label><input type="date" id="del-desde"></div>
+          <div class="d-field"><label>Hasta</label><input type="date" id="del-hasta"></div>
+          <button class="d-btn" onclick="borrarRango()">Borrar rango</button>
+          <button class="d-btn" onclick="borrarTodo()" style="background:rgba(196,88,90,.4);color:#a83a3c">Borrar todo</button>
+        </div>
+        <div class="d-ok" id="del-ok"></div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="res-filters">
+        <button class="rf active" onclick="filtrar('todas',this)">Todas</button>
+        <button class="rf" onclick="filtrar('confirmada',this)">Confirmadas</button>
+        <button class="rf" onclick="filtrar('cancelada',this)">Canceladas</button>
+        <div class="search-wrap"><input type="text" id="buscar" placeholder="Buscar alumna..." oninput="buildTabla()"></div>
+      </div>
+
+      <div class="tw">
+        <table>
+          <thead><tr>
+            <th>Fecha</th><th>Hora</th><th>Alumna</th>
+            <th>WhatsApp</th><th>Estado</th><th>Acciones</th>
+          </tr></thead>
+          <tbody id="tabla-res"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /dash -->
+
+<script>
+// ════ CONFIG ════
+const PWD     = 'Pilatesrose2026';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyVPZVPBizDx-FVJsDwf1p8xRx2w0RwKAvo5zoFhg0Q-SM1kuEePAw-ctgTCFWMxhX5/exec';
+const WA      = '5491164210896';
+const HORARIOS_DIA = {1:[8,9,10,11,16,17,18,19],2:[8,9,10,11,16,17,18,19],3:[8,9,10,11,16,17,18,19],4:[8,9,10,11,16,17,18,19],5:[8,9,10,11,16,17,18,19],6:[9,10,11]};
+const MAX_CUPO = 8;
+const DIAS  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+let filtroActual = 'todas';
+
+// ════ LOGIN ════
+function doLogin() {
+  if (document.getElementById('pwd').value === PWD) {
+    document.getElementById('ls').style.display   = 'none';
+    document.getElementById('dash').style.display = 'block';
+    buildAll();
+  } else {
+    document.getElementById('lerr').style.display = 'block';
+  }
+}
+function logout() {
+  document.getElementById('ls').style.display   = 'flex';
+  document.getElementById('dash').style.display = 'none';
+  document.getElementById('pwd').value = '';
+}
+
+// ════ PAGES ════
+var PAGES = ['hoy','alumnas','reservas'];
+function goPage(id) {
+  PAGES.forEach(function(p) {
+    document.getElementById('page-'+p).style.display = p === id ? '' : 'none';
+  });
+  document.querySelectorAll('.sb-btn').forEach(function(b) {
+    b.classList.remove('active');
+  });
+  var btns = document.querySelectorAll('.sb-btn');
+  var idx  = PAGES.indexOf(id);
+  if (btns[idx]) btns[idx].classList.add('active');
+  if (id === 'alumnas') buildAlumnas();
+  if (id === 'reservas') buildTabla();
+}
+
+// ════ STORAGE ════
+function getBookings()  { try { return JSON.parse(localStorage.getItem('prc_bookings')||'[]'); } catch(e) { return []; } }
+function saveBookings(b){ localStorage.setItem('prc_bookings', JSON.stringify(b)); }
+function getAlumnas()   { try { return JSON.parse(localStorage.getItem('prc_alumnas')||'[]'); } catch(e) { return []; } }
+function saveAlumnas(a) { localStorage.setItem('prc_alumnas', JSON.stringify(a)); }
+
+function getTodayStr() {
+  var d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function getMes() {
+  var d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+}
+function fmtFecha(f) {
+  if (!f) return '';
+  var p = f.split('-');
+  var d = new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2]));
+  return DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()];
+}
+function fmtTs(ts) {
+  if (!ts) return '';
+  var d = new Date(ts);
+  return d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+function getNombreMes(mes) {
+  if (!mes) return '—';
+  var p = mes.split('-');
+  return MESES[parseInt(p[1])-1]+' '+p[0];
+}
+
+// ════ BUILD ALL ════
+function buildAll() {
+  buildHoy();
+  buildStats();
+  buildBirthdays();
+  syncAPI();
+}
+
+function syncAPI() {
+  if (!API_URL) return;
+  fetch(API_URL+'?action=bookings').then(function(r){return r.json();}).then(function(res){
+    if (res.ok && res.data) {
+      var local = getBookings();
+      res.data.forEach(function(b){
+        var idx = local.findIndex(function(l){return l.id===b.id;});
+        if (idx===-1) local.push(b); else local[idx]=b;
+      });
+      saveBookings(local);
+      buildHoy(); buildStats();
+    }
+  }).catch(function(){});
+}
+
+// ════ HOY ════
+function buildHoy() {
+  var today   = getTodayStr();
+  var dow     = new Date().getDay();
+  var horarios = HORARIOS_DIA[dow] || [];
+  var bookings = getBookings();
+  var todayBks = bookings.filter(function(b){ return b.fecha===today && b.estado!=='cancelada'; });
+  var alumnas  = getAlumnas();
+
+  // Fecha header
+  var d = new Date();
+  document.getElementById('fecha-hoy').textContent = DIAS[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()]+' '+d.getFullYear();
+
+  // Slots del día
+  var slotsEl = document.getElementById('slots-hoy');
+  if (horarios.length === 0) {
+    slotsEl.innerHTML = '<div class="empty"><div class="ei">🏖️</div><p>Hoy no hay clases programadas.</p></div>';
+  } else {
+    slotsEl.innerHTML = horarios.map(function(h) {
+      var reservados = todayBks.filter(function(b){return parseInt(b.hora)===h;});
+      var count      = reservados.length;
+      var pct        = Math.round(count/MAX_CUPO*100);
+      var cls        = count>=MAX_CUPO ? 'lleno' : count>=6 ? 'casi' : '';
+      var names      = reservados.map(function(b){return b.nombre ? b.nombre.split(' ')[0] : '—';}).join(', ');
+      return '<div class="slot-card '+cls+'">'
+        +'<div class="slot-hora">'+h+':00</div>'
+        +'<div class="slot-turno">'+(h<12?'Mañana':'Tarde')+'</div>'
+        +'<div class="slot-bar"><div class="slot-fill" style="width:'+pct+'%"></div></div>'
+        +'<div class="slot-count">'+count+'/'+MAX_CUPO+' alumnas</div>'
+        +(names ? '<div class="slot-names">'+names+'</div>' : '')
+        +'</div>';
+    }).join('');
+  }
+
+  // Lista alumnas hoy
+  var listEl = document.getElementById('alumnas-hoy');
+  var sorted = todayBks.slice().sort(function(a,b){return parseInt(a.hora)-parseInt(b.hora);});
+  if (sorted.length === 0) {
+    listEl.innerHTML = '<div class="empty" style="padding:32px 0"><div class="ei">📭</div><p>No hay reservas para hoy.</p></div>';
+  } else {
+    listEl.innerHTML = sorted.map(function(b) {
+      var num = (b.alumna_tel||b.telefono||'').replace(/\D/g,'').replace(/^0?54?/,'');
+      var waLink = num ? 'https://api.whatsapp.com/send?phone=54'+num+'&text='+encodeURIComponent('Hola '+( b.nombre?b.nombre.split(' ')[0]:'')+'! Te esperamos hoy a las '+b.hora+':00 hs en Pilates rosé Club 🌸') : '#';
+      return '<div class="hoy-alumna">'
+        +'<div class="ha-hora">'+b.hora+':00</div>'
+        +'<div class="ha-info"><div class="ha-nombre">'+(b.nombre||'Alumna')+'</div>'
+        +'<div class="ha-tel">'+(b.alumna_tel||b.telefono||'')+'</div></div>'
+        +(num ? '<a class="ha-wa" href="'+waLink+'" target="_blank">💬 WA</a>' : '')
+        +'</div>';
+    }).join('');
+  }
+}
+
+// ════ STATS ════
+function buildStats() {
+  var today    = getTodayStr();
+  var mes      = getMes();
+  var bookings = getBookings();
+  var alumnas  = getAlumnas();
+
+  var hoy     = bookings.filter(function(b){return b.fecha===today&&b.estado!=='cancelada';}).length;
+  var mesBks  = bookings.filter(function(b){return (b.mes===mes||b.fecha.startsWith(mes))&&b.estado!=='cancelada';}).length;
+  var activas = alumnas.filter(function(a){return a.estado==='activa'&&a.mes===mes;}).length;
+  var pend    = alumnas.filter(function(a){return a.estado!=='activa'||a.mes!==mes;}).length;
+
+  document.getElementById('s-hoy').textContent            = hoy;
+  document.getElementById('s-alumnas-activas').textContent = activas;
+  document.getElementById('s-pendientes').textContent      = pend;
+  document.getElementById('s-mes').textContent             = mesBks;
+}
+
+// ════ ALUMNAS ════
+function agregarAlumna() {
+  var nombre = document.getElementById('na-nombre').value.trim();
+  var tel    = document.getElementById('na-tel').value.trim();
+  var email  = document.getElementById('na-email').value.trim();
+  if (!nombre || !tel) { alert('Nombre y WhatsApp son obligatorios.'); return; }
+  var alumnas = getAlumnas();
+  if (alumnas.find(function(a){return a.telefono===tel;})) { alert('Ya existe una alumna con ese WhatsApp.'); return; }
+  var fnac = document.getElementById('na-fnac').value || '';
+  alumnas.push({ id: Date.now().toString(36), nombre: nombre, telefono: tel, email: email, fechaNac: fnac, estado: 'pendiente', mes: '', ts: new Date().toISOString() });
+  saveAlumnas(alumnas);
+  document.getElementById('na-nombre').value = '';
+  document.getElementById('na-tel').value    = '';
+  document.getElementById('na-email').value  = '';
+  document.getElementById('na-fnac').value   = '';
+  buildAlumnas(); buildStats();
+}
+
+function aprobarMes(id) {
+  var mes = getMes();
+  var alumnas = getAlumnas();
+  var a = alumnas.find(function(x){return x.id===id;});
+  if (!a) return;
+  a.estado = 'activa'; a.mes = mes;
+  saveAlumnas(alumnas);
+  buildAlumnas(); buildStats();
+  var msg = '✅ ¡Hola '+a.nombre.split(' ')[0]+'! Tu plan de '+getNombreMes(mes)+' en Pilates Rosé Club está *activo*. Ya podés ingresar nuevamente a la página web, y con tu número de teléfono (WhatsApp) podés elegir tus clases del mes. ¡Te esperamos! 🌸\n\n📋 *Ficha médica:* Por favor completá tu ficha antes de la primera clase: https://pilatesroseclub.com/ficha.html?tel='+encodeURIComponent(a.telefono);
+  var num = a.telefono.replace(/\D/g,'').replace(/^0?54?/,'');
+  window.open('https://api.whatsapp.com/send?phone=54'+num+'&text='+encodeURIComponent(msg),'_blank');
+}
+
+function suspenderAlumna(id) {
+  if (!confirm('¿Suspender el plan mensual de esta alumna?')) return;
+  var alumnas = getAlumnas();
+  var a = alumnas.find(function(x){return x.id===id;});
+  if (!a) return;
+  a.estado = 'pendiente'; a.mes = '';
+  saveAlumnas(alumnas);
+  buildAlumnas(); buildStats();
+}
+
+function eliminarAlumna(id) {
+  if (!confirm('¿Eliminar esta alumna permanentemente?')) return;
+  saveAlumnas(getAlumnas().filter(function(a){return a.id!==id;}));
+  buildAlumnas(); buildStats();
+}
+
+function buildAlumnas() {
+  var el      = document.getElementById('lista-alumnas');
+  var alumnas = getAlumnas();
+  var mes     = getMes();
+  var bks     = getBookings();
+
+  console.log('[Admin] buildAlumnas — alumnas en localStorage:', alumnas.length, alumnas);
+
+  if (alumnas.length === 0) {
+    el.innerHTML = '<div class="empty"><div class="ei">👩‍💼</div><p>No hay alumnas registradas todavía.<br>Usá el formulario de arriba para agregar la primera.</p></div>';
+    return;
+  }
+
+  var activas    = alumnas.filter(function(a){return a.estado==='activa'&&a.mes===mes;});
+  var pendientes = alumnas.filter(function(a){return !(a.estado==='activa'&&a.mes===mes);});
+  el.innerHTML   = '';
+
+  function sep(txt) {
+    var d = document.createElement('div');
+    d.className = 'section-sep'; d.textContent = txt;
+    return d;
+  }
+
+  if (activas.length > 0) {
+    el.appendChild(sep('Activas este mes — '+activas.length));
+    activas.forEach(function(a) {
+      try { el.appendChild(renderAlumna(a, mes, bks)); }
+      catch(e) { console.error('Error renderAlumna activa:', a, e); }
+    });
+  }
+  if (pendientes.length > 0) {
+    el.appendChild(sep('Pendientes de aprobación — '+pendientes.length));
+    pendientes.forEach(function(a) {
+      try { el.appendChild(renderAlumna(a, mes, bks)); }
+      catch(e) { console.error('Error renderAlumna pendiente:', a, e); }
+    });
+  }
+}
+
+function renderAlumna(a, mes, bks) {
+  var activa   = a.estado === 'activa' && a.mes === mes;
+  var usadas   = bks.filter(function(b){ return b.alumna_tel===a.telefono && b.mes===mes && b.estado!=='cancelada'; }).length;
+  var num      = a.telefono.replace(/\D/g,'').replace(/^0?54?/,'');
+  var badgeCls = activa ? 'badge-activa' : 'badge-pendiente';
+  var badgeTxt = activa ? ('Activa · '+getNombreMes(mes)) : 'Pendiente de pago';
+  var fnac     = a.fechaNac ? ' · Nac: '+a.fechaNac.split('-').slice(1).reverse().join('/') : '';
+
+  var row = document.createElement('div');
+  row.className = 'alumna-row';
+
+  // Avatar
+  var ava = document.createElement('div');
+  ava.className = 'ar-ava';
+  ava.textContent = '🌸';
+  row.appendChild(ava);
+
+  // Info
+  var info = document.createElement('div');
+  info.className = 'ar-info';
+  info.innerHTML = '<div class="ar-name">'+a.nombre+'</div>'
+    +'<div class="ar-meta">'+a.telefono+(a.email?' · '+a.email:'')+fnac
+    +'<span class="badge '+badgeCls+'" style="margin-left:8px">'+badgeTxt+'</span></div>';
+  row.appendChild(info);
+
+  // Créditos
+  var cred = document.createElement('div');
+  cred.className = 'ar-clases';
+  if (activa) {
+    cred.innerHTML = '<div class="ar-num">'+usadas+'<span style="font-size:14px;color:var(--light)">/8</span></div><div class="ar-lbl">clases</div>';
+  } else {
+    cred.innerHTML = '<div class="ar-num" style="font-size:18px;color:var(--light)">—</div><div class="ar-lbl">sin plan</div>';
+  }
+  row.appendChild(cred);
+
+  // Acciones
+  var acts = document.createElement('div');
+  acts.className = 'ar-actions';
+
+  var mainBtn = document.createElement('button');
+  if (activa) {
+    mainBtn.className = 'btn red';
+    mainBtn.textContent = 'Suspender';
+    mainBtn.onclick = (function(id){ return function(){ suspenderAlumna(id); }; })(a.id);
+  } else {
+    mainBtn.className = 'btn green';
+    mainBtn.textContent = '✓ Aprobar mes';
+    mainBtn.onclick = (function(id){ return function(){ aprobarMes(id); }; })(a.id);
+  }
+  acts.appendChild(mainBtn);
+
+  if (num) {
+    var wa = document.createElement('a');
+    wa.className = 'btn wa';
+    wa.href      = 'https://api.whatsapp.com/send?phone=54'+num;
+    wa.target    = '_blank';
+    wa.textContent = '💬';
+    acts.appendChild(wa);
+  }
+
+  var tieneFicha = false;
+  try { tieneFicha = !!(getFichas()[a.telefono]); } catch(e){}
+  var fichaBtn = document.createElement('button');
+  fichaBtn.className   = tieneFicha ? 'ficha-badge' : 'ficha-badge sin';
+  fichaBtn.textContent = tieneFicha ? '📋 Ficha' : '📋 Sin ficha';
+  fichaBtn.onclick = (function(tel){ return function(){ verFicha(tel); }; })(a.telefono);
+  acts.appendChild(fichaBtn);
+
+  var delBtn = document.createElement('button');
+  delBtn.className   = 'btn red';
+  delBtn.title       = 'Eliminar';
+  delBtn.textContent = '✕';
+  delBtn.onclick = (function(id){ return function(){ eliminarAlumna(id); }; })(a.id);
+  acts.appendChild(delBtn);
+
+  row.appendChild(acts);
+  return row;
+}
+
+// ════ RESERVAS ════
+function filtrar(f, btn) {
+  filtroActual = f;
+  document.querySelectorAll('.rf').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  buildTabla();
+}
+
+function buildTabla() {
+  var bks    = getBookings();
+  var buscar = (document.getElementById('buscar').value||'').toLowerCase();
+  if (filtroActual !== 'todas') bks = bks.filter(function(b){return b.estado===filtroActual;});
+  if (buscar) bks = bks.filter(function(b){return (b.nombre||'').toLowerCase().includes(buscar)||(b.alumna_tel||b.telefono||'').includes(buscar);});
+  bks.sort(function(a,b){return b.fecha.localeCompare(a.fecha)||parseInt(a.hora)-parseInt(b.hora);});
+
+  var tbody = document.getElementById('tabla-res');
+  if (bks.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--light)">No hay reservas</td></tr>';
+    return;
+  }
+  tbody.innerHTML = bks.map(function(b) {
+    var stCls = b.estado==='confirmada'?'badge-conf':b.estado==='cancelada'?'badge-canc':'badge-pend';
+    var stTxt = b.estado==='confirmada'?'Confirmada':b.estado==='cancelada'?'Cancelada':'Pendiente';
+    var num   = (b.alumna_tel||b.telefono||'').replace(/\D/g,'').replace(/^0?54?/,'');
+    return '<tr>'
+      +'<td class="serif">'+fmtFecha(b.fecha)+'</td>'
+      +'<td>'+b.hora+':00 hs</td>'
+      +'<td class="bold">'+(b.nombre||'—')+'</td>'
+      +'<td>'+(b.alumna_tel||b.telefono||'—')+'</td>'
+      +'<td><span class="badge '+stCls+'">'+stTxt+'</span></td>'
+      +'<td>'
+      +(num?'<a class="btn wa" href="https://api.whatsapp.com/send?phone=54'+num+'" target="_blank" style="display:inline-flex">💬</a> ':'')
+      +(b.estado!=='cancelada'?'<button class="btn red" onclick="cancelarRes(\''+b.id+'\')" style="margin-left:4px">Cancelar</button>':'')
+      +'</td></tr>';
+  }).join('');
+}
+
+function cancelarRes(id) {
+  if (!confirm('¿Cancelar esta reserva?')) return;
+  var bks = getBookings();
+  var b   = bks.find(function(x){return x.id===id;});
+  if (!b) return;
+  b.estado = 'cancelada';
+  saveBookings(bks);
+  if (API_URL) {
+    fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'update',id:id,estado:'cancelada'})}).catch(function(){});
+  }
+  buildTabla(); buildStats();
+}
+
+// ════ BORRAR HISTORIAL ════
+function borrarRango() {
+  var desde = document.getElementById('del-desde').value;
+  var hasta = document.getElementById('del-hasta').value;
+  if (!desde||!hasta) { alert('Seleccioná ambas fechas.'); return; }
+  if (!confirm('¿Borrar reservas entre '+desde+' y '+hasta+'?')) return;
+  var bks   = getBookings();
+  var antes = bks.length;
+  bks = bks.filter(function(b){return !(b.fecha>=desde&&b.fecha<=hasta);});
+  saveBookings(bks);
+  showDelOk('Se borraron '+(antes-bks.length)+' reservas.');
+  buildTabla(); buildStats();
+}
+function borrarTodo() {
+  if (!confirm('¿Borrar TODAS las reservas? Esta acción no se puede deshacer.')) return;
+  saveBookings([]);
+  showDelOk('Historial borrado completamente.');
+  buildTabla(); buildStats();
+}
+function showDelOk(msg) {
+  var el = document.getElementById('del-ok');
+  el.textContent = '✓ '+msg; el.style.display='block';
+  setTimeout(function(){el.style.display='none';},4000);
+}
+
+function eliminarPorIndice(idx){var al=getAlumnas();if(!al[idx])return;if(!confirm("Borrar a "+al[idx].nombre+"?"))return;al.splice(idx,1);saveAlumnas(al);buildAlumnas();buildStats();verDatosRaw();}
+
+// ════ CUMPLEAÑOS ════
+function buildBirthdays() {
+  var alumnas = getAlumnas();
+  var el = document.getElementById('bday-section');
+  if (!el) return;
+  var hoy = new Date(); hoy.setHours(0,0,0,0);
+  var proximas = [];
+  alumnas.forEach(function(a) {
+    if (!a.fechaNac) return;
+    var p    = a.fechaNac.split('-');
+    var bday = new Date(hoy.getFullYear(), parseInt(p[1])-1, parseInt(p[2]));
+    if (bday < hoy) bday.setFullYear(hoy.getFullYear()+1);
+    var diff = Math.round((bday - hoy) / 86400000);
+    if (diff <= 30) proximas.push({ a:a, diff:diff });
+  });
+  proximas.sort(function(x,y){ return x.diff-y.diff; });
+  if (proximas.length === 0) { el.innerHTML=''; return; }
+
+  var html = '';
+  var hoyList  = proximas.filter(function(x){ return x.diff===0; });
+  var proxList = proximas.filter(function(x){ return x.diff>0; });
+
+  // Alerta roja si cumple HOY
+  if (hoyList.length > 0) {
+    hoyList.forEach(function(x) {
+      var num = x.a.telefono.replace(/\D/g,'').replace(/^0?54?/,'');
+      var msg = encodeURIComponent('\u00a1Feliz cumplea\u00f1os '+x.a.nombre.split(' ')[0]+'! \uD83C\uDF82\uD83C\uDF38 Que sea un d\u00eda muy especial. \u00a1Gracias por ser parte de Pilates Ros\u00e9 Club!');
+      html += '<div style="background:linear-gradient(135deg,#C4768A,#E8A0B4);border-radius:16px;padding:22px 26px;margin-bottom:16px;color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap">'
+        +'<div style="font-size:42px">&#127874;</div>'
+        +'<div style="flex:1">'
+        +'<div style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;opacity:.75;margin-bottom:6px">Alerta de cumplea&#241;os</div>'
+        +'<div style="font-size:20px;font-weight:700;margin-bottom:10px">'+x.a.nombre+' cumple hoy! &#127881;</div>'
+        +(num ? '<a href="https://api.whatsapp.com/send?phone=54'+num+'&text='+msg+'" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.22);color:#fff;padding:9px 20px;border-radius:30px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none">&#128172; Saludar por WhatsApp</a>' : '')
+        +'</div></div>';
+    });
+  }
+
+  // Lista proximos 30 dias
+  if (proxList.length > 0) {
+    html += '<div class="card" style="margin-bottom:20px">'
+      +'<div class="card-header"><div><h3>&#127874; Pr&#243;ximos cumplea&#241;os</h3><p>Alumnas que cumplen en los pr&#243;ximos 30 d&#237;as</p></div></div>'
+      +'<div class="card-body" style="padding:0 24px">';
+    proxList.forEach(function(x) {
+      var p    = x.a.fechaNac.split('-');
+      var dia  = parseInt(p[2])+' de '+MESES[parseInt(p[1])-1];
+      var num  = x.a.telefono.replace(/\D/g,'').replace(/^0?54?/,'');
+      var urgente = x.diff <= 7;
+      html += '<div class="hoy-alumna">'
+        +'<div class="ha-hora" style="font-size:14px;min-width:40px;color:'+(urgente?'var(--red)':'var(--rose-dk)')+'">'+x.diff+'d</div>'
+        +'<div class="ha-info">'
+        +'<div class="ha-nombre">'+x.a.nombre+'</div>'
+        +'<div class="ha-tel">'+dia+(urgente?' &#8212; <strong style="color:var(--red)">&#161;Esta semana!</strong>':'')+'</div>'
+        +'</div>'
+        +(num?'<a class="ha-wa" href="https://api.whatsapp.com/send?phone=54'+num+'" target="_blank">&#128172;</a>':'')
+        +'</div>';
+    });
+    html += '</div></div>';
+  }
+
+  el.innerHTML = html;
+}
+</script>
+<!-- FICHA MÉDICA MODAL -->
+<div class="ficha-modal" id="ficha-modal">
+  <div class="ficha-panel">
+    <button class="ficha-close" onclick="cerrarFicha()">×</button>
+    <h2 id="fm-nombre">Ficha médica</h2>
+    <p class="fp-sub" id="fm-sub"></p>
+    <div id="fm-body"></div>
+    <button class="ph-btn primary" onclick="cerrarFicha()" style="margin-top:8px;width:100%;justify-content:center">Cerrar</button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="logopilates.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha médica — Pilates Rosé Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDF5F7;--warm:#F9EDF0;
+  --rose:#E8A0B4;--rose-lt:#f6cbd5;--rose-dk:#C4768A;
+  --brown:#3e2a25;--brown-m:#6B4E48;--mid:#7A5A55;--light:#B09898;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',sans-serif;
+  --green:#5A9E65;--red:#C4585A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--brown);min-height:100vh}
+
+/* HEADER */
+.header{
+  background:var(--brown);padding:22px 40px;
+  display:flex;align-items:center;gap:16px;
+}
+.header img{height:44px;opacity:.85}
+.header-txt h1{font-family:var(--serif);font-size:20px;font-weight:300;color:#fff;line-height:1}
+.header-txt p{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rose-lt);opacity:.6;margin-top:3px}
+
+/* WRAP */
+.wrap{max-width:600px;margin:0 auto;padding:40px 24px 80px}
+
+/* INTRO */
+.intro{background:var(--warm);border-radius:16px;padding:24px 28px;margin-bottom:32px;border-left:4px solid var(--rose-dk)}
+.intro h2{font-family:var(--serif);font-size:26px;font-weight:300;color:var(--brown);margin-bottom:6px}
+.intro p{font-size:13px;color:var(--mid);line-height:1.7}
+.intro .alumna-name{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--rose-dk);display:block;margin-top:6px}
+
+/* FORM */
+.form-card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(62,42,37,.06);overflow:hidden;margin-bottom:24px}
+.form-card-header{background:var(--warm);padding:16px 24px;border-bottom:1px solid rgba(232,160,180,.2)}
+.form-card-header h3{font-family:var(--serif);font-size:18px;font-weight:300;color:var(--brown)}
+.q-list{padding:8px 0}
+.q-item{padding:18px 24px;border-bottom:1px solid #F5EEF0;transition:background .2s}
+.q-item:last-child{border-bottom:none}
+.q-item:hover{background:#FDFAFC}
+.q-label{font-size:13px;font-weight:500;color:var(--brown);margin-bottom:12px;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--rose-lt);color:var(--rose-dk);font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* SI/NO radio buttons */
+.radio-group{display:flex;gap:10px;margin-bottom:10px}
+.radio-opt{display:none}
+.radio-opt + label{
+  padding:8px 22px;border-radius:30px;border:1.5px solid #EDE0E3;
+  font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;
+  color:var(--mid);cursor:pointer;transition:all .2s;user-select:none;
+}
+.radio-opt:checked + label{background:var(--brown);border-color:var(--brown);color:var(--rose-lt)}
+.radio-opt.si:checked + label{background:var(--green);border-color:var(--green);color:#fff}
+.radio-opt.no:checked + label{background:var(--rose-dk);border-color:var(--rose-dk);color:#fff}
+
+/* Textarea detalle */
+.detalle-wrap{max-height:0;overflow:hidden;transition:max-height .3s ease,opacity .3s}
+.detalle-wrap.show{max-height:200px;opacity:1}
+.detalle-wrap{opacity:0}
+.q-textarea{
+  width:100%;padding:12px 14px;border:1.5px solid #EDE0E3;border-radius:10px;
+  background:var(--warm);font-family:var(--sans);font-size:13px;color:var(--brown);
+  outline:none;resize:none;height:80px;transition:border-color .3s;margin-top:8px;
+}
+.q-textarea:focus{border-color:var(--rose-dk)}
+.q-textarea::placeholder{color:var(--light)}
+
+/* SUBMIT */
+.submit-section{text-align:center}
+.submit-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--brown);color:var(--rose-lt);border:none;
+  padding:16px 44px;border-radius:40px;font-family:var(--sans);
+  font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .3s;
+}
+.submit-btn:hover{background:var(--rose-dk);color:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(62,42,37,.25)}
+.submit-btn:disabled{background:#ccc;transform:none;cursor:not-allowed}
+.submit-nota{font-size:11px;color:var(--light);margin-top:12px}
+
+/* ÉXITO */
+#success{display:none;text-align:center;padding:60px 20px}
+.success-ico{font-size:64px;margin-bottom:20px}
+.success-title{font-family:var(--serif);font-size:36px;font-weight:300;color:var(--brown);margin-bottom:10px}
+.success-txt{font-size:15px;color:var(--mid);line-height:1.7;max-width:380px;margin:0 auto}
+
+/* YA ENVIADA */
+#ya-enviada{display:none;text-align:center;padding:60px 20px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <img src="logopilates.png" alt="Pilates Rosé Club" onerror="this.style.display='none'">
+  <div class="header-txt">
+    <h1>Pilates Rosé Club</h1>
+    <p>Ficha médica</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- FORMULARIO -->
+  <div id="form-section">
+    <div class="intro">
+      <h2>Ficha médica 📋</h2>
+      <p>Para cuidarte mejor necesitamos conocer un poco tu historial. Esta información es confidencial y solo la ve el equipo del estudio.</p>
+      <span class="alumna-name" id="alumna-greeting"></span>
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header"><h3>Tus datos de salud</h3></div>
+      <div class="q-list">
+
+        <!-- P1 -->
+        <div class="q-item">
+          <div class="q-label"><span class="q-num">1</span>¿Realizás actividad física actualmente?</div>
+          <div class="radio-group">
+            <input type="radio" class="radio-opt si" name="q1" id="q1-si" value="Sí">
+            <label for="q1-si">Sí</label>
+            <input type="radio" class="radio-opt no" name="q1" id="q1-no" value="No">
+            <label for="q1-no">No</label>
+          </div>
+          <div class="detalle-wrap" id="dw1">
+            <textarea class="q-textarea" id="d1" placeholder="¿Qué actividad? ¿Con qué frecuencia?"></textarea>
+          </div>
+        </div>
+
+        <!-- P2 -->
+        <div class="q-item">
+          <div class="q-label"><span class="q-num">2</span>¿Tuviste lesiones o cirugías?</div>
+          <div class="radio-group">
+            <input type="radio" class="radio-opt si" name="q2" id="q2-si" value="Sí">
+            <label for="q2-si">Sí</label>
+            <input type="radio" class="radio-opt no" name="q2" id="q2-no" value="No">
+            <label for="q2-no">No</label>
+          </div>
+          <div class="detalle-wrap" id="dw2">
+            <textarea class="q-textarea" id="d2" placeholder="¿Cuál? ¿Cuándo? ¿Hay algo que no puedas hacer?"></textarea>
+          </div>
+        </div>
+
+        <!-- P3 -->
+        <div class="q-item">
+          <div class="q-label"><span class="q-num">3</span>¿Tenés alguna patología o dolor actual?</div>
+          <div class="radio-group">
+            <input type="radio" class="radio-opt si" name="q3" id="q3-si" value="Sí">
+            <label for="q3-si">Sí</label>
+            <input type="radio" class="radio-opt no" name="q3" id="q3-no" value="No">
+            <label for="q3-no">No</label>
+          </div>
+          <div class="detalle-wrap" id="dw3">
+            <textarea class="q-textarea" id="d3" placeholder="Describí la zona y el tipo de dolor o diagnóstico..."></textarea>
+          </div>
+        </div>
+
+        <!-- P4 -->
+        <div class="q-item">
+          <div class="q-label"><span class="q-num">4</span>¿Estás embarazada o post parto?</div>
+          <div class="radio-group">
+            <input type="radio" class="radio-opt si" name="q4" id="q4-si" value="Sí">
+            <label for="q4-si">Sí</label>
+            <input type="radio" class="radio-opt no" name="q4" id="q4-no" value="No">
+            <label for="q4-no">No</label>
+          </div>
+          <div class="detalle-wrap" id="dw4">
+            <textarea class="q-textarea" id="d4" placeholder="¿Cuántas semanas / cuándo fue el parto?"></textarea>
+          </div>
+        </div>
+
+        <!-- P5 -->
+        <div class="q-item">
+          <div class="q-label"><span class="q-num">5</span>¿Tomás alguna medicación? ¿Cuál?</div>
+          <div class="radio-group">
+            <input type="radio" class="radio-opt si" name="q5" id="q5-si" value="Sí">
+            <label for="q5-si">Sí</label>
+            <input type="radio" class="radio-opt no" name="q5" id="q5-no" value="No">
+            <label for="q5-no">No</label>
+          </div>
+          <div class="detalle-wrap" id="dw5">
+            <textarea class="q-textarea" id="d5" placeholder="Listá los medicamentos que tomás..."></textarea>
+          </div>
+        </div>
+
+        <!-- P6 -->
+        <div class="q-item">
+          <div class="q-label"><span class="q-num">6</span>¿Realizaste alguna vez Pilates?</div>
+          <div class="radio-group">
+            <input type="radio" class="radio-opt si" name="q6" id="q6-si" value="Sí">
+            <label for="q6-si">Sí</label>
+            <input type="radio" class="radio-opt no" name="q6" id="q6-no" value="No">
+            <label for="q6-no">No</label>
+          </div>
+          <div class="detalle-wrap" id="dw6">
+            <textarea class="q-textarea" id="d6" placeholder="¿Cuándo? ¿Mat o Reformer?"></textarea>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="submit-section">
+      <button class="submit-btn" onclick="enviarFicha()" id="submit-btn">
+        Enviar mi ficha →
+      </button>
+      <p class="submit-nota">🔒 Tus datos son confidenciales y solo los ve el equipo del estudio.</p>
+    </div>
+  </div>
+
+  <!-- ÉXITO -->
+  <div id="success">
+    <div class="success-ico">🌸</div>
+    <div class="success-title">¡Ficha enviada!</div>
+    <p class="success-txt">Gracias por completar tu ficha médica. Ahora el equipo puede acompañarte de forma personalizada en cada clase.<br><br>¡Te esperamos en el estudio!</p>
+  </div>
+
+  <!-- YA ENVIADA -->
+  <div id="ya-enviada">
+    <div class="success-ico">✅</div>
+    <div class="success-title">Ya enviaste tu ficha</div>
+    <p class="success-txt">Tu información ya está registrada en el sistema.<br><br>Si necesitás actualizarla podés volver a completarla.</p>
+    <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button onclick="reenviarFicha()" style="background:var(--brown);color:var(--rose-lt);border:none;padding:14px 28px;border-radius:40px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer">Actualizar mi ficha</button>
+      <a href="https://api.whatsapp.com/send?phone=5491164210896&text=Hola!%20Quiero%20actualizar%20mi%20ficha%20médica%20🌸" target="_blank"
+         style="background:transparent;color:var(--brown);border:1.5px solid var(--brown);padding:13px 28px;border-radius:40px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center">
+        Escribinos por WhatsApp
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbyVPZVPBizDx-FVJsDwf1p8xRx2w0RwKAvo5zoFhg0Q-SM1kuEePAw-ctgTCFWMxhX5/exec';
+
+// Leer tel de la URL
+var params = new URLSearchParams(window.location.search);
+var tel    = params.get('tel') || '';
+var nombre = params.get('nombre') || '';
+
+// Mostrar saludo
+if (nombre) {
+  document.getElementById('alumna-greeting').textContent = 'Hola, '+nombre.split(' ')[0]+' 🌸';
+} else if (tel) {
+  document.getElementById('alumna-greeting').textContent = tel;
+}
+
+// Verificar si ya envió la ficha (localStorage)
+var fichasKey = 'prc_fichas';
+var fichas = {};
+try { fichas = JSON.parse(localStorage.getItem(fichasKey)||'{}'); } catch(e) {}
+
+// Si no hay tel en la URL, mostrar mensaje genérico
+if (!tel) {
+  document.getElementById('alumna-greeting').textContent = '';
+  document.querySelector('.intro p').textContent = 'Para completar tu ficha médica necesitás ingresar desde el link que te envió el estudio por WhatsApp.';
+}
+
+// Si ya la envió antes
+if (tel && fichas[tel]) {
+  document.getElementById('form-section').style.display = 'none';
+  document.getElementById('ya-enviada').style.display   = 'block';
+}
+
+// Si/No con detalle condicional
+[1,2,3,4,5,6].forEach(function(n) {
+  var si  = document.getElementById('q'+n+'-si');
+  var no  = document.getElementById('q'+n+'-no');
+  var dw  = document.getElementById('dw'+n);
+  function updateDetalle() {
+    if (si.checked) { dw.classList.add('show'); }
+    else            { dw.classList.remove('show'); }
+  }
+  si.addEventListener('change', updateDetalle);
+  no.addEventListener('change', updateDetalle);
+});
+
+// Volver a mostrar el formulario
+function reenviarFicha() {
+  document.getElementById('ya-enviada').style.display   = 'none';
+  document.getElementById('form-section').style.display = 'block';
+  // Limpiar el registro local para permitir reenvío
+  if (tel && fichas[tel]) {
+    delete fichas[tel];
+    localStorage.setItem(fichasKey, JSON.stringify(fichas));
+  }
+}
+
+// Enviar
+function enviarFicha() {
+  // Validar que todas las preguntas estén respondidas
+  for (var i = 1; i <= 6; i++) {
+    var si = document.getElementById('q'+i+'-si');
+    var no = document.getElementById('q'+i+'-no');
+    if (!si.checked && !no.checked) {
+      alert('Por favor respondé todas las preguntas antes de enviar.');
+      return;
+    }
+  }
+
+  var btn = document.getElementById('submit-btn');
+  btn.disabled = true; btn.textContent = 'Enviando...';
+
+  function getR(n) {
+    var si  = document.getElementById('q'+n+'-si');
+    var det = document.getElementById('d'+n);
+    return si.checked ? ('Sí' + (det && det.value.trim() ? ' — '+det.value.trim() : '')) : 'No';
+  }
+
+  var ficha = {
+    tel:          tel,
+    nombre:       nombre,
+    actFisica:    getR(1),
+    lesiones:     getR(2),
+    patologia:    getR(3),
+    embarazo:     getR(4),
+    medicacion:   getR(5),
+    pilatesAntes: getR(6),
+    ts:           new Date().toISOString()
+  };
+
+  // Guardar en localStorage (para el admin en mismo dispositivo)
+  fichas[tel] = ficha;
+  localStorage.setItem(fichasKey, JSON.stringify(fichas));
+
+  // Enviar a Google Sheets
+  if (API_URL) {
+    fetch(API_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'ficha', data: ficha })
+    }).catch(function(){});
+  }
+
+  // Mostrar éxito
+  document.getElementById('form-section').style.display = 'none';
+  document.getElementById('success').style.display      = 'block';
+}
+</script>
+</body>
+</html>
